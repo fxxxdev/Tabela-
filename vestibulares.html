@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plano de Vestibulares 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0d2045;
+      --blue-700: #0f2d6e;
+      --blue-600: #1a3f9c;
+      --blue-500: #2255c4;
+      --blue-400: #3b72e8;
+      --blue-300: #6294f0;
+      --blue-200: #a8c4f8;
+      --blue-100: #dce9fd;
+      --blue-50:  #f0f6ff;
+      --accent:       #3b72e8;
+      --accent-glow:  rgba(59,114,232,0.25);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: 0.25s cubic-bezier(.4,0,.2,1);
+    }
+
+    [data-theme="dark"] {
+      --bg:           #080f1e;
+      --surface:      #0d1a33;
+      --surface-alt:  #101f3d;
+      --border:       rgba(59,114,232,0.18);
+      --border-hover: rgba(59,114,232,0.45);
+      --text-primary: #e8f0fe;
+      --text-secondary:#8bacd4;
+      --text-muted:   #4a6a96;
+      --header-bg:    #0a1628;
+      --row-stripe:   rgba(59,114,232,0.04);
+      --row-hover:    rgba(59,114,232,0.1);
+      --total-bg:     rgba(59,114,232,0.13);
+      --total-border: rgba(59,114,232,0.4);
+      --shadow:       0 4px 28px rgba(0,0,0,0.5);
+      --tag-2nd:      rgba(99,163,248,0.12);
+      --tag-2nd-text: #6da6f7;
+      --icon-bg:      rgba(59,114,232,0.13);
+    }
+
+    [data-theme="light"] {
+      --bg:           #eef4ff;
+      --surface:      #ffffff;
+      --surface-alt:  #f5f9ff;
+      --border:       rgba(59,114,232,0.14);
+      --border-hover: rgba(59,114,232,0.38);
+      --text-primary: #0d2045;
+      --text-secondary:#2a4a80;
+      --text-muted:   #6b8cb8;
+      --header-bg:    #dce9fd;
+      --row-stripe:   rgba(59,114,232,0.04);
+      --row-hover:    rgba(59,114,232,0.07);
+      --total-bg:     rgba(59,114,232,0.09);
+      --total-border: rgba(59,114,232,0.35);
+      --shadow:       0 4px 24px rgba(30,70,160,0.1);
+      --tag-2nd:      rgba(59,114,232,0.1);
+      --tag-2nd-text: #1a4aaa;
+      --icon-bg:      rgba(59,114,232,0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 32px 24px 60px;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      max-width: 1280px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 18px; }
+
+    .header-icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: var(--radius-md);
+      background: var(--icon-bg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      color: var(--blue-400);
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue-400);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 18px; height: 2px;
+      background: var(--blue-400);
+      border-radius: 2px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(20px, 4vw, 34px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--blue-400); }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subtitle i { color: var(--blue-400); font-size: 11px; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: var(--row-hover);
+    }
+    .btn-primary {
+      background: var(--blue-500);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--blue-400);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    /* ── SUMMARY CARDS ── */
+    .summary-grid {
+      max-width: 1280px;
+      margin: 0 auto 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 13px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--icon-bg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      color: var(--blue-400);
+      flex-shrink: 0;
+    }
+
+    .card-body { flex: 1; }
+
+    .card-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .card-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .card-value.accent { color: var(--blue-400); }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ── TABLE WRAPPER ── */
+    .table-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .table-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .table-title i { color: var(--blue-400); font-size: 14px; }
+
+    .legend {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .legend-item i { font-size: 10px; }
+    .icon-1st { color: var(--blue-400); }
+    .icon-2nd { color: var(--blue-200); opacity: 0.75; }
+
+    /* ── TABLE ── */
+    .scroll-x { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead tr { background: var(--header-bg); }
+
+    th {
+      padding: 13px 16px;
+      text-align: left;
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--blue-300);
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+    th .th-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    th.right .th-inner { justify-content: flex-end; }
+    th.right { text-align: right; }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+      vertical-align: middle;
+      transition: background var(--transition);
+    }
+    td.right { text-align: right; font-variant-numeric: tabular-nums; }
+
+    tbody tr:nth-child(even) { background: var(--row-stripe); }
+    tbody tr:hover td { background: var(--row-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Course cell */
+    .course-cell { display: flex; align-items: center; gap: 10px; }
+    .course-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--icon-bg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      color: var(--blue-400);
+      flex-shrink: 0;
+    }
+    .course-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .phase-tag {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .phase-tag i { font-size: 9px; }
+
+    /* Uni badge */
+    .uni-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--accent-glow);
+      color: var(--blue-300);
+      white-space: nowrap;
+      border: 1px solid rgba(59,114,232,0.22);
+    }
+    .tag-second {
+      background: var(--tag-2nd);
+      color: var(--tag-2nd-text);
+      border-color: rgba(99,163,248,0.2);
+    }
+
+    /* City */
+    .city {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .city i { color: var(--blue-400); font-size: 11px; }
+
+    /* Date */
+    .date-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    .date-cell i { color: var(--blue-400); font-size: 12px; }
+    .date-day { color: var(--text-muted); font-size: 11px; }
+
+    /* Period */
+    .period-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .period-cell i { color: var(--blue-400); font-size: 11px; }
+
+    /* Included badge */
+    .included-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .included-badge i { color: var(--blue-400); font-size: 11px; }
+
+    /* Cost cells */
+    .cost-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .cost-cell i { font-size: 10px; }
+    .val-positive i { color: var(--blue-300); opacity: 0.6; }
+    .val-zero    { color: var(--text-muted); }
+    .val-zero i  { color: var(--text-muted); opacity: 0.4; }
+
+    .cost-total {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-weight: 700;
+    }
+    .cost-total i { color: var(--blue-400); font-size: 11px; }
+
+    /* Total row */
+    .total-row td {
+      background: var(--total-bg) !important;
+      border-top: 2px solid var(--total-border) !important;
+      border-bottom: none !important;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+    .total-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue-300);
+    }
+    .total-label i { font-size: 14px; }
+
+    /* ── FOOTER ── */
+    .footer-note {
+      max-width: 1280px;
+      margin: 18px auto 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .footer-note i { color: var(--blue-400); margin-top: 2px; flex-shrink: 0; }
+
+    /* ── PRINT ── */
+    @media print {
+      body { background:#fff!important; color:#000!important; padding:0!important; font-size:11px; }
+      .header-actions { display:none; }
+      .summary-grid { margin-bottom:14px; }
+      .card { border:1px solid #ccc; break-inside:avoid; box-shadow:none; transform:none; }
+      .table-wrapper { box-shadow:none; border:1px solid #ccc; border-radius:0; }
+      table { font-size:10.5px; }
+      th, td { padding:7px 10px; }
+      .total-row td { background:#eef4ff!important; }
+      @page { margin:1.5cm; }
+    }
+
+    .toggle-icon { transition: transform 0.4s ease; }
+    [data-theme="light"] .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+
+<!-- ── PAGE HEADER ── -->
+<header class="page-header">
+  <div class="header-left">
+    <div class="header-icon-wrap">
+      <i class="fa-solid fa-graduation-cap"></i>
+    </div>
+    <div>
+      <div class="eyebrow">Planejamento Acadêmico</div>
+      <h1>Vestibulares <span>2026</span></h1>
+      <p class="subtitle">
+        <i class="fa-solid fa-chart-line"></i>
+        Controle de custos, datas e inscrições por processo seletivo
+      </p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" onclick="toggleTheme()">
+      <i class="fa-solid fa-circle-half-stroke toggle-icon"></i>
+      <span id="themeLabel">Modo Claro</span>
+    </button>
+    <button class="btn btn-primary" onclick="window.print()">
+      <i class="fa-solid fa-print"></i>
+      Imprimir
+    </button>
+  </div>
+</header>
+
+<!-- ── SUMMARY CARDS ── -->
+<section class="summary-grid">
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+    <div class="card-body">
+      <div class="card-label">Processos Seletivos</div>
+      <div class="card-value">7</div>
+      <div class="card-sub">5 primeiras + 2 segundas fases</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+    <div class="card-body">
+      <div class="card-label">Total de Inscrições</div>
+      <div class="card-value">R$ 861,00</div>
+      <div class="card-sub">Taxas de inscrição acumuladas</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-road"></i></div>
+    <div class="card-body">
+      <div class="card-label">Pedágios</div>
+      <div class="card-value">R$ 248,00</div>
+      <div class="card-sub">Estimativa de custos viários</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-gas-pump"></i></div>
+    <div class="card-body">
+      <div class="card-label">Combustível</div>
+      <div class="card-value">R$ 1.224,00</div>
+      <div class="card-sub">Estimativa de gasolina</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-icon" style="background:rgba(59,114,232,0.2);border-color:rgba(59,114,232,0.35)">
+      <i class="fa-solid fa-wallet"></i>
+    </div>
+    <div class="card-body">
+      <div class="card-label">Custo Total Geral</div>
+      <div class="card-value accent">R$ 2.333,00</div>
+      <div class="card-sub">Soma de todas as fases</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TABLE ── -->
+<div class="table-wrapper">
+  <div class="table-toolbar">
+    <div class="table-title">
+      <i class="fa-solid fa-table-list"></i>
+      Detalhamento por Processo Seletivo
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <i class="fa-solid fa-circle icon-1st"></i>
+        Primeira Fase
+      </div>
+      <div class="legend-item">
+        <i class="fa-solid fa-circle icon-2nd"></i>
+        Segunda Fase
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-x">
+    <table>
+      <thead>
+        <tr>
+          <th><div class="th-inner"><i class="fa-solid fa-book-open"></i> Curso</div></th>
+          <th><div class="th-inner"><i class="fa-solid fa-building-columns"></i> Instituição</div></th>
+          <th><div class="th-inner"><i class="fa-solid fa-location-dot"></i> Cidade / UF</div></th>
+          <th><div class="th-inner"><i class="fa-solid fa-calendar-plus"></i> Período de Inscrição</div></th>
+          <th><div class="th-inner"><i class="fa-solid fa-calendar-check"></i> Data da Prova</div></th>
+          <th class="right"><div class="th-inner"><i class="fa-solid fa-file-invoice-dollar"></i> Taxa de Inscrição</div></th>
+          <th class="right"><div class="th-inner"><i class="fa-solid fa-road"></i> Pedágio</div></th>
+          <th class="right"><div class="th-inner"><i class="fa-solid fa-gas-pump"></i> Gasolina</div></th>
+          <th class="right"><div class="th-inner"><i class="fa-solid fa-coins"></i> Custo / Fase</div></th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- 1 UTFPR -->
+        <tr>
+          <td>
+            <div class="course-cell">
+              <div class="course-icon"><i class="fa-solid fa-code"></i></div>
+              <div>
+                <div class="course-name">Engenharia de Software</div>
+                <div class="phase-tag"><i class="fa-solid fa-angle-right"></i> Primeira Fase</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="uni-badge"><i class="fa-solid fa-building-columns"></i> UTFPR</span></td>
+          <td><div class="city"><i class="fa-solid fa-location-dot"></i> Cornélio Procópio / PR</div></td>
+          <td><div class="period-cell"><i class="fa-regular fa-calendar"></i> Agosto a Setembro / 2026</div></td>
+          <td><div class="date-cell"><i class="fa-solid fa-calendar-day"></i> 11/10/2026 <span class="date-day">(Dom)</span></div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-tag"></i> R$ 150,00</div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-road"></i> R$ 48,00</div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-gas-pump"></i> R$ 264,00</div></td>
+          <td class="right"><div class="cost-total"><i class="fa-solid fa-money-bill-wave"></i> R$ 462,00</div></td>
+        </tr>
+
+        <!-- 2 Unicamp 1ª -->
+        <tr>
+          <td>
+            <div class="course-cell">
+              <div class="course-icon"><i class="fa-solid fa-microchip"></i></div>
+              <div>
+                <div class="course-name">Ciência / Eng. Computação</div>
+                <div class="phase-tag"><i class="fa-solid fa-angle-right"></i> Primeira Fase</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="uni-badge"><i class="fa-solid fa-building-columns"></i> Unicamp</span></td>
+          <td><div class="city"><i class="fa-solid fa-location-dot"></i> Campinas / SP</div></td>
+          <td><div class="period-cell"><i class="fa-regular fa-calendar"></i> 03/08 a 31/08/2026</div></td>
+          <td><div class="date-cell"><i class="fa-solid fa-calendar-day"></i> 18/10/2026 <span class="date-day">(Dom)</span></div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-tag"></i> R$ 221,00</div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-road"></i> R$ 62,00</div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-gas-pump"></i> R$ 276,00</div></td>
+          <td class="right"><div class="cost-total"><i class="fa-solid fa-money-bill-wave"></i> R$ 559,00</div></td>
+        </tr>
+
+        <!-- 3 UFPR -->
+        <tr>
+          <td>
+            <div class="course-cell">
+              <div class="course-icon"><i class="fa-solid fa-robot"></i></div>
+              <div>
+                <div class="course-name">IA e Eng. de Software</div>
+                <div class="phase-tag"><i class="fa-solid fa-angle-right"></i> Primeira Fase</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="uni-badge"><i class="fa-solid fa-building-columns"></i> UFPR</span></td>
+          <td><div class="city"><i class="fa-solid fa-location-dot"></i> Jandaia do Sul / PR</div></td>
+          <td><div class="period-cell"><i class="fa-regular fa-calendar"></i> Até 20/07/2026</div></td>
+          <td><div class="date-cell"><i class="fa-solid fa-calendar-day"></i> 01/11/2026 <span class="date-day">(Dom)</span></div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-tag"></i> R$ 195,00</div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-road"></i> R$ 76,00</div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-gas-pump"></i> R$ 408,00</div></td>
+          <td class="right"><div class="cost-total"><i class="fa-solid fa-money-bill-wave"></i> R$ 679,00</div></td>
+        </tr>
+
+        <!-- 4 UFSCar -->
+        <tr>
+          <td>
+            <div class="course-cell">
+              <div class="course-icon"><i class="fa-solid fa-laptop-code"></i></div>
+              <div>
+                <div class="course-name">Engenharia de Software</div>
+                <div class="phase-tag"><i class="fa-solid fa-angle-right"></i> Primeira Fase</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="uni-badge"><i class="fa-solid fa-building-columns"></i> UFSCar</span></td>
+          <td><div class="city"><i class="fa-solid fa-location-dot"></i> Itapeva / SP</div></td>
+          <td><div class="period-cell"><i class="fa-regular fa-calendar"></i> Maio a Junho / 2026</div></td>
+          <td><div class="date-cell"><i class="fa-solid fa-calendar-day"></i> 08 e 15/11/2026 <span class="date-day">(Doms)</span></div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-tag"></i> R$ 85,00</div></td>
+          <td class="right val-zero"><div class="cost-cell"><i class="fa-solid fa-minus"></i> R$ 0,00</div></td>
+          <td class="right val-zero"><div class="cost-cell"><i class="fa-solid fa-minus"></i> R$ 0,00</div></td>
+          <td class="right"><div class="cost-total"><i class="fa-solid fa-money-bill-wave"></i> R$ 85,00</div></td>
+        </tr>
+
+        <!-- 5 Unesp 1ª -->
+        <tr>
+          <td>
+            <div class="course-cell">
+              <div class="course-icon"><i class="fa-solid fa-server"></i></div>
+              <div>
+                <div class="course-name">Ciência da Computação</div>
+                <div class="phase-tag"><i class="fa-solid fa-angle-right"></i> Primeira Fase</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="uni-badge"><i class="fa-solid fa-building-columns"></i> Unesp</span></td>
+          <td><div class="city"><i class="fa-solid fa-location-dot"></i> Itapeva / SP</div></td>
+          <td><div class="period-cell"><i class="fa-regular fa-calendar"></i> 04/09 a 08/10/2026</div></td>
+          <td><div class="date-cell"><i class="fa-solid fa-calendar-day"></i> 22/11/2026 <span class="date-day">(Dom)</span></div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-tag"></i> R$ 210,00</div></td>
+          <td class="right val-zero"><div class="cost-cell"><i class="fa-solid fa-minus"></i> R$ 0,00</div></td>
+          <td class="right val-zero"><div class="cost-cell"><i class="fa-solid fa-minus"></i> R$ 0,00</div></td>
+          <td class="right"><div class="cost-total"><i class="fa-solid fa-money-bill-wave"></i> R$ 210,00</div></td>
+        </tr>
+
+        <!-- 6 Unicamp 2ª -->
+        <tr>
+          <td>
+            <div class="course-cell">
+              <div class="course-icon" style="background:var(--tag-2nd);border-color:rgba(99,163,248,0.2)">
+                <i class="fa-solid fa-microchip" style="color:var(--tag-2nd-text)"></i>
+              </div>
+              <div>
+                <div class="course-name">Ciência / Eng. Computação</div>
+                <div class="phase-tag"><i class="fa-solid fa-angles-right"></i> Segunda Fase</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="uni-badge tag-second"><i class="fa-solid fa-building-columns"></i> Unicamp</span></td>
+          <td><div class="city"><i class="fa-solid fa-location-dot"></i> Campinas / SP</div></td>
+          <td><div class="included-badge"><i class="fa-solid fa-check"></i> Classificados na 1ª Fase</div></td>
+          <td><div class="date-cell"><i class="fa-solid fa-calendar-day"></i> 29 e 30/11/2026 <span class="date-day">(Dom/Seg)</span></div></td>
+          <td class="right"><div class="included-badge" style="justify-content:flex-end"><i class="fa-solid fa-link"></i> Incluso</div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-road"></i> R$ 62,00</div></td>
+          <td class="right val-positive"><div class="cost-cell"><i class="fa-solid fa-gas-pump"></i> R$ 276,00</div></td>
+          <td class="right"><div class="cost-total"><i class="fa-solid fa-money-bill-wave"></i> R$ 338,00</div></td>
+        </tr>
+
+        <!-- 7 Unesp 2ª -->
+        <tr>
+          <td>
+            <div class="course-cell">
+              <div class="course-icon" style="background:var(--tag-2nd);border-color:rgba(99,163,248,0.2)">
+                <i class="fa-solid fa-server" style="color:var(--tag-2nd-text)"></i>
+              </div>
+              <div>
+                <div class="course-name">Ciência da Computação</div>
+                <div class="phase-tag"><i class="fa-solid fa-angles-right"></i> Segunda Fase</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="uni-badge tag-second"><i class="fa-solid fa-building-columns"></i> Unesp</span></td>
+          <td><div class="city"><i class="fa-solid fa-location-dot"></i> Itapeva / SP</div></td>
+          <td><div class="included-badge"><i class="fa-solid fa-check"></i> Classificados na 1ª Fase</div></td>
+          <td><div class="date-cell"><i class="fa-solid fa-calendar-day"></i> 13 e 14/12/2026 <span class="date-day">(Dom/Seg)</span></div></td>
+          <td class="right"><div class="included-badge" style="justify-content:flex-end"><i class="fa-solid fa-link"></i> Incluso</div></td>
+          <td class="right val-zero"><div class="cost-cell"><i class="fa-solid fa-minus"></i> R$ 0,00</div></td>
+          <td class="right val-zero"><div class="cost-cell"><i class="fa-solid fa-minus"></i> R$ 0,00</div></td>
+          <td class="right"><div class="cost-total val-zero"><i class="fa-solid fa-minus"></i> R$ 0,00</div></td>
+        </tr>
+
+      </tbody>
+
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="5">
+            <div class="total-label">
+              <i class="fa-solid fa-calculator"></i>
+              Total Geral — Todos os Processos Seletivos
+            </div>
+          </td>
+          <td class="right"><div class="cost-cell"><i class="fa-solid fa-tag" style="color:var(--blue-300);opacity:.7;font-size:10px"></i> R$ 861,00</div></td>
+          <td class="right"><div class="cost-cell"><i class="fa-solid fa-road" style="color:var(--blue-300);opacity:.7;font-size:10px"></i> R$ 248,00</div></td>
+          <td class="right"><div class="cost-cell"><i class="fa-solid fa-gas-pump" style="color:var(--blue-300);opacity:.7;font-size:10px"></i> R$ 1.224,00</div></td>
+          <td class="right" style="color:var(--blue-400)"><div class="cost-total"><i class="fa-solid fa-wallet"></i> R$ 2.333,00</div></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer-note">
+  <i class="fa-solid fa-circle-info"></i>
+  <span>
+    Os custos de pedágio e gasolina são estimativas. Fases secundárias dependem de classificação nas primeiras fases.
+    O total de R$&nbsp;2.333,00 considera todos os processos, incluindo deslocamentos das segundas fases.
+  </span>
+</div>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeLabel').textContent = isDark ? 'Modo Escuro' : 'Modo Claro';
+  }
+</script>
+</body>
+</html>
